@@ -1,0 +1,21 @@
+name: Talent tracker CI
+on:
+  push:
+    paths: ["uis/talent-pipeline-tracker/**"]
+  pull_request:
+    paths: ["uis/talent-pipeline-tracker/**"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: uis/talent-pipeline-tracker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm run build

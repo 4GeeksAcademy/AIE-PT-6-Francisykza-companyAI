@@ -1,0 +1,16 @@
+[project]
+name = "incident-analysis"
+version = "0.1.0"
+description = "Validación y análisis de archivos CSV de incidentes de Brasaland (lógica compartida por el script y la API)."
+requires-python = ">=3.9"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["incident_analysis"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

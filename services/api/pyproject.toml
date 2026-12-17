@@ -1,0 +1,22 @@
+[project]
+name = "brasaland-api"
+version = "0.1.0"
+description = "API de Brasaland. Primer dominio: análisis de incidentes."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+    "pydantic-settings>=2.4",
+    "incident-analysis",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+# La lógica de análisis vive en un paquete compartido del monorepo.
+[tool.uv.sources]
+incident-analysis = { path = "../../packages/incident-analysis", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
